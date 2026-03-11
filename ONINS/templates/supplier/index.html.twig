@@ -1,0 +1,316 @@
+{% extends 'supplier/base.html.twig' %}
+
+{% block supplier_title %}Suppliers{% if is_granted('ROLE_ADMIN') %} - Admin{% else %} - Staff{% endif %}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Page container */
+        .page-container {
+            max-width: 100%;
+            margin: 0;
+            padding: 24px;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 0 0 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+            color: #fff;
+        }
+        
+        .page-header h1 {
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .page-header h1 svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .btn-admin {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #ea580c;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid #fbbf24;
+            border-radius: 10px;
+            padding: 10px 16px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-admin:hover {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #ea580c;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        /* Supplier cards */
+        .supplier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .supplier-card {
+            background: #fff;
+            border: 1px solid #fde68a;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .supplier-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+        }
+        
+        .supplier-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            border-bottom: 1px dashed #fde68a;
+        }
+        
+        .supplier-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .supplier-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .supplier-name {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .supplier-role {
+            display: inline-block;
+            background: #ffedd5;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .supplier-body {
+            padding: 16px 20px;
+        }
+        
+        .supplier-details {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .supplier-details li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .supplier-details li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        
+        .supplier-footer {
+            padding: 14px 20px;
+            background: #fff7ed;
+            border-top: 1px solid #fde68a;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f59e0b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-view:hover {
+            background: #ea580c;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+            background: #fff;
+            border: 1px dashed #f3f4f6;
+            border-radius: 12px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #d1d5db;
+        }
+        
+        .empty-state p {
+            margin-top: 8px;
+            color: #9ca3af;
+        }
+        
+        @media (max-width: 768px) {
+            .supplier-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Suppliers
+        </h1>
+    </div>
+    
+    <div class="supplier-grid">
+
+        {% for supplier in suppliers %}
+            {% if not (supplier.name matches '/City Electronics Wholesale/i') %}
+                <div class="supplier-card">
+                    <div class="supplier-header">
+                        <div class="supplier-avatar">
+                            {{ supplier.name|first|upper }}
+                        </div>
+                        <div class="supplier-info">
+                            <h3 class="supplier-name" title="{{ supplier.name }}">{{ supplier.name }}</h3>
+                            {% set role = 'Supplier' %}
+                            {% if supplier.name matches '/Mobile Parts Depot/i' %}
+                                {% set role = 'Parts supplier' %}
+                            {% elseif supplier.name matches '/GigaTech Supplies/i' %}
+                                {% set role = 'Tools & licenses' %}
+                            {% endif %}
+                            <span class="supplier-role">{{ role }}</span>
+                        </div>
+                    </div>
+                    <div class="supplier-body">
+                        <ul class="supplier-details">
+                            {% if supplier.name matches '/Mobile Parts Depot/i' %}
+                                <li>Screens, batteries, charging ports & cables</li>
+                                <li>Motherboards, IC chips, casings & adhesives</li>
+                                <li>Next-day delivery available</li>
+                            {% elseif supplier.name matches '/GigaTech Supplies/i' %}
+                                <li>Software tools & licenses</li>
+                                <li>Repair consumables (cleaners, solder, glue, tools)</li>
+                                <li>Technical support included</li>
+                            {% else %}
+                                <li>Reliable repair components and accessories</li>
+                                <li>Competitive pricing</li>
+                                <li>Quality guaranteed</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="supplier-footer">
+                        <a href="{{ path('app_supplier_show', {id: supplier.id}) }}" class="btn-view">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3>No Suppliers Found</h3>
+                <p>Get started by adding your first supplier</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Add any supplier-specific JavaScript here
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+{% endblock %}

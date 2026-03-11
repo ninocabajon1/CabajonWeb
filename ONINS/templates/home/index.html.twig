@@ -1,0 +1,1081 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Onins Smartphone Repair & Services{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <style>
+    /* Hide global navbar */
+    .navbar.navbar-dark.bg-dark { display: none; }
+    main.container { max-width: 100% !important; padding: 0 !important; }
+    
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #424242; background: #fff; overflow-x: hidden; }
+    
+    /* Simple elegant background */
+    .bg-dots-pattern {
+      display: none;
+    }
+    
+    /* Header */
+    .brandbuzz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 80px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(255, 193, 7, 0.1);
+      position: relative;
+      z-index: 100;
+    }
+    
+    .brandbuzz-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffc107;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+    
+    .logo-phone {
+      position: relative;
+      width: 50px;
+      height: 80px;
+      border: 2px solid #333;
+      border-radius: 6px;
+      background: white;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    
+    .logo-phone::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: #ff9800;
+    }
+    
+    .logo-phone::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: #ff9800;
+    }
+    
+    .logo-phone-screen {
+      position: absolute;
+      top: 12px;
+      left: 4px;
+      right: 4px;
+      bottom: 12px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-phone-gear {
+      width: 24px;
+      height: 24px;
+      color: #424242;
+      font-size: 24px;
+      line-height: 1;
+    }
+    
+    .logo-phone-button {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      z-index: 2;
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    
+    .logo-main-text {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ff9800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    
+    .logo-sub-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #424242;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    
+    .brandbuzz-nav {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .brandbuzz-nav a {
+      color: #424242;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    
+    .brandbuzz-nav a:hover {
+      color: #ff9800;
+    }
+    
+    .btn-signup {
+      background: #ff9800;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+    
+    .btn-signup:hover {
+      background: #ffc107;
+      color: #333;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 80px;
+      position: relative;
+      background: linear-gradient(to bottom, #fff 0%, #fff9e6 100%);
+    }
+    
+    .hero-content {
+      flex: 1;
+      z-index: 2;
+    }
+    
+    .hero-content h1 {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 24px 0;
+      color: #424242;
+    }
+    
+    .hero-content h1 .highlight {
+      color: #ff9800;
+    }
+    
+    .hero-content p {
+      font-size: 17px;
+      color: #424242;
+      margin: 0 0 36px 0;
+      line-height: 1.7;
+      max-width: 580px;
+      opacity: 0.8;
+    }
+    
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .btn-primary {
+      background: #ff9800;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-block;
+      width: fit-content;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+    }
+    
+    .btn-primary:hover {
+      background: #ffc107;
+      color: #333;
+      box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+    }
+    
+    .explore-more {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #424242;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      opacity: 0.8;
+    }
+    
+    .explore-more:hover {
+      color: #ff9800;
+      opacity: 1;
+    }
+    
+    .hero-illustration {
+      flex: 1;
+      position: relative;
+      max-width: 550px;
+      height: 450px;
+      z-index: 1;
+    }
+    
+    .illustration-box {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0.1;
+    }
+    
+    /* Services Section */
+    .services-section {
+      padding: 100px 80px;
+      background: #fff9e6;
+      text-align: center;
+    }
+    
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-title {
+      font-size: 44px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      color: #424242;
+    }
+    
+    .section-title .highlight {
+      color: #ff9800;
+    }
+    
+    .section-subtitle {
+      font-size: 17px;
+      color: #424242;
+      margin: 0 0 70px 0;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    
+    .service-card {
+      background: white;
+      padding: 45px 32px;
+      border-radius: 16px;
+      border: 2px solid #ffc107;
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(255, 193, 7, 0.3);
+      border-color: #ff9800;
+      background: #fff9e6;
+    }
+    
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin: 0 auto 28px;
+    }
+    
+    .icon-seo { background: #ffc107; }
+    .icon-marketing { background: #ff9800; }
+    .icon-viral { background: #ffb74d; }
+    .icon-others { background: #ffcc80; }
+    
+    .service-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 18px 0;
+      color: #424242;
+    }
+    
+    .service-card p {
+      font-size: 15px;
+      color: #424242;
+      line-height: 1.7;
+      margin: 0;
+      opacity: 0.8;
+    }
+    
+    /* Simple Solutions Section */
+    .solutions-section {
+      padding: 100px 80px;
+      display: flex;
+      align-items: center;
+      gap: 100px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      background: #fff;
+    }
+    
+    .solutions-illustration {
+      flex: 1;
+      height: 450px;
+      background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+      border-radius: 24px;
+      position: relative;
+      opacity: 0.1;
+    }
+    
+    .solutions-content {
+      flex: 1;
+    }
+    
+    .solutions-content h2 {
+      font-size: 44px;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+      color: #424242;
+    }
+    
+    .solutions-content h2 .highlight {
+      color: #ff9800;
+    }
+    
+    .solutions-content > p {
+      font-size: 16px;
+      color: #424242;
+      margin: 0 0 45px 0;
+      line-height: 1.8;
+      opacity: 0.8;
+    }
+    
+    .solutions-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 40px 0;
+    }
+    
+    .solutions-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    
+    .step-number {
+      width: 44px;
+      height: 44px;
+      background: #ff9800;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    
+    .step-content h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+      color: #424242;
+    }
+    
+    .step-content p {
+      font-size: 15px;
+      color: #424242;
+      margin: 0;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+    
+    .solutions-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: #424242;
+      padding: 16px 36px;
+      border: 2px solid #ffc107;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+      border-color: #ff9800;
+      color: #ff9800;
+      background: #fff9e6;
+    }
+    
+    /* Our Agency Section */
+    .agency-section {
+      padding: 100px 80px;
+      background: #fff9e6;
+      display: flex;
+      align-items: center;
+      gap: 100px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .agency-content {
+      flex: 1;
+    }
+    
+    .agency-content h2 {
+      font-size: 44px;
+      font-weight: 700;
+      margin: 0 0 28px 0;
+      color: #424242;
+    }
+    
+    .agency-content p {
+      font-size: 16px;
+      color: #424242;
+      margin: 0 0 36px 0;
+      line-height: 1.8;
+      opacity: 0.8;
+    }
+    
+    .agency-illustration {
+      flex: 1;
+      height: 450px;
+      background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+      border-radius: 24px;
+      position: relative;
+      opacity: 0.1;
+    }
+    
+    /* Testimonials Section */
+    .testimonials-section {
+      padding: 100px 80px;
+      background: #fff;
+      text-align: center;
+    }
+    
+    .testimonials-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .carousel-wrapper {
+      position: relative;
+      padding: 0 60px;
+    }
+    
+    .testimonials-carousel {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding: 50px 0;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    
+    .testimonials-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: white;
+      border: 2px solid #ffc107;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s;
+      font-size: 20px;
+      color: #424242;
+    }
+    
+    .carousel-arrow:hover {
+      border-color: #ff9800;
+      background: #ffc107;
+      color: #424242;
+    }
+    
+    .carousel-arrow-left { left: 0; }
+    .carousel-arrow-right { right: 0; }
+    
+    .testimonial-card {
+      min-width: 360px;
+      background: white;
+      padding: 45px 38px;
+      border-radius: 16px;
+      border: 2px solid #ffc107;
+      scroll-snap-align: start;
+      transition: all 0.3s;
+    }
+    
+    .testimonial-card:hover {
+      border-color: #ff9800;
+      background: #fff9e6;
+    }
+    
+    .testimonial-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    
+    .testimonial-name {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 6px 0;
+      color: #424242;
+    }
+    
+    .testimonial-title {
+      font-size: 15px;
+      color: #424242;
+      margin: 0 0 24px 0;
+      opacity: 0.7;
+    }
+    
+    .testimonial-text {
+      font-size: 15px;
+      color: #424242;
+      line-height: 1.8;
+      margin: 0 0 28px 0;
+      font-style: italic;
+      opacity: 0.8;
+    }
+    
+    .testimonial-stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .star {
+      color: #ffc107;
+      font-size: 22px;
+    }
+    
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
+      padding: 70px 80px;
+      margin: 0;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .cta-banner h3 {
+      font-size: 38px;
+      font-weight: 700;
+      color: white;
+      margin: 0;
+    }
+    
+    .btn-cta {
+      background: white;
+      color: #ff9800;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .btn-cta:hover {
+      background: #fff9e6;
+      color: #ff9800;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    /* Footer */
+    .footer {
+      background: #333;
+      color: white;
+      padding: 70px 80px 30px;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 60px;
+    }
+    
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .footer-logo .logo-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 16px;
+    }
+    
+    .footer-logo .logo-main-text {
+      color: #ffc107;
+    }
+    
+    .footer-logo .logo-sub-text {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .footer-logo .logo-phone {
+    }
+    
+    .footer-logo .logo-sub-text {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .footer-logo .logo-phone {
+      border-color: white;
+    }
+    
+    .footer-logo .logo-phone-gear {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .social-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+    
+    .social-icon:hover {
+      transform: scale(1.1);
+    }
+    
+    .social-fb { background: #1877f2; }
+    .social-ig { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+    .social-tw { background: #1da1f2; }
+    
+    .footer-links {
+      display: flex;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-column h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+      color: white;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-column ul li a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: white;
+    }
+    
+    .footer-copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .hero-section, .solutions-section, .agency-section {
+        padding: 60px 50px;
+        gap: 50px;
+      }
+      .services-section, .testimonials-section {
+        padding: 80px 50px;
+      }
+      .cta-banner { padding: 60px 50px; }
+      .footer { padding: 60px 50px 30px; }
+      .brandbuzz-header { padding: 24px 50px; }
+    }
+    
+    @media (max-width: 968px) {
+      .hero-section, .solutions-section, .agency-section {
+        flex-direction: column;
+        gap: 40px;
+      }
+      .solutions-section { flex-direction: column-reverse; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-content h1 { font-size: 42px; }
+      .section-title, .solutions-content h2, .agency-content h2 { font-size: 36px; }
+      .brandbuzz-nav { gap: 24px; }
+      .cta-banner { flex-direction: column; text-align: center; gap: 24px; padding: 50px 40px; }
+      .footer-content { flex-direction: column; gap: 40px; }
+      .footer-links { gap: 50px; }
+    }
+    
+    @media (max-width: 640px) {
+      .brandbuzz-header { flex-direction: column; gap: 20px; padding: 20px; }
+      .brandbuzz-nav { flex-wrap: wrap; justify-content: center; gap: 16px; }
+      .logo-container { padding: 10px 16px; }
+      .logo-main-text { font-size: 22px; }
+      .logo-sub-text { font-size: 9px; }
+      .logo-phone { width: 40px; height: 64px; }
+      .logo-phone-gear { width: 18px; height: 18px; font-size: 18px; }
+      .hero-section, .solutions-section, .agency-section { padding: 50px 30px; }
+      .services-section, .testimonials-section { padding: 60px 30px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 32px; }
+      .section-title, .solutions-content h2, .agency-content h2 { font-size: 28px; }
+      .cta-banner { padding: 40px 30px; border-radius: 0; }
+      .cta-banner h3 { font-size: 28px; }
+      .footer { padding: 50px 30px 20px; }
+      .testimonial-card { min-width: 280px; }
+      .carousel-wrapper { padding: 0 40px; }
+    }
+  </style>
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block body %}
+<!-- Header -->
+<header class="brandbuzz-header">
+  <a href="#" class="brandbuzz-logo">
+    <div class="logo-container">
+      <div class="logo-phone">
+        <div class="logo-phone-screen">
+          <span class="logo-phone-gear">⚙</span>
+        </div>
+        <div class="logo-phone-button"></div>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main-text">ONIN'S</span>
+        <span class="logo-sub-text">SMARTPHONE REPAIR & SERVICE</span>
+      </div>
+    </div>
+  </a>
+  <nav>
+    <ul class="brandbuzz-nav">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact us</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </nav>
+  <a href="#" class="btn-signup">Sign Up</a>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Expert <span class="highlight">repair solutions</span> for your smartphone</h1>
+    <p>Our certified technicians use premium parts and state-of-the-art tools to restore your device to perfect working condition. Fast, reliable, and affordable repair services you can trust.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Get Started</a>
+      <a href="#" class="explore-more">Explore more <span>↓</span></a>
+    </div>
+  </div>
+  <div class="hero-illustration">
+    <div class="illustration-box">
+      <!-- Placeholder for 3D illustrations -->
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+  <div class="section-container">
+    <h2 class="section-title">We Provide The <span class="highlight">Best Services</span></h2>
+    <p class="section-subtitle">Professional smartphone repair services with quality parts and expert craftsmanship. We fix it right the first time.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon icon-seo">📱</div>
+        <h3>Screen Repair</h3>
+        <p>Cracked or shattered screen? We offer fast screen replacement services for all major smartphone brands. Original and high-quality replacement screens available with warranty.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon icon-marketing">🔋</div>
+        <h3>Battery Replacement</h3>
+        <p>Is your phone dying too quickly? Get a new battery installed by our experts. We use genuine batteries to restore your device's original battery life and performance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon icon-viral">💧</div>
+        <h3>Water Damage</h3>
+        <p>Dropped your phone in water? Don't panic! Our professional water damage repair service can save your device. Fast diagnosis and thorough cleaning to prevent corrosion.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon icon-others">⚙️</div>
+        <h3>Software Issues</h3>
+        <p>Experiencing software glitches, freezing, or crashes? Our technicians can diagnose and fix software problems, update your OS, and restore factory settings if needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Simple Solutions Section -->
+<section class="solutions-section">
+  <div class="solutions-illustration">
+    <!-- Placeholder for 3D illustration -->
+  </div>
+  <div class="solutions-content">
+    <h2>Simple <span class="highlight">Solutions!</span></h2>
+    <p>Getting your phone fixed is easy with our streamlined repair process. From diagnosis to completion, we make it simple and stress-free.</p>
+    <ul class="solutions-steps">
+      <li>
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Bring or Ship</h4>
+          <p>Visit our shop or ship your device to us. Free diagnostic service to identify the issue</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Get a Quote</h4>
+          <p>We provide transparent pricing with no hidden fees. Get a detailed estimate before repair</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Expert Repair</h4>
+          <p>Our certified technicians fix your device using premium parts and professional tools</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Quality Test</h4>
+          <p>Every repair includes comprehensive testing and comes with warranty for your peace of mind</p>
+        </div>
+      </li>
+    </ul>
+    <div class="solutions-buttons">
+      <a href="#" class="btn-primary">Get Started</a>
+      <a href="#" class="btn-secondary">Read more</a>
+    </div>
+  </div>
+</section>
+
+<!-- Our Agency Section -->
+<section class="agency-section">
+  <div class="agency-content">
+    <h2>Our Shop.</h2>
+    <p>With years of experience and thousands of successful repairs, we've built a reputation for excellence. Our certified technicians stay updated with the latest repair techniques and use only genuine or high-quality replacement parts. We understand how important your smartphone is to you, which is why we treat every device with care and precision. Your satisfaction is our top priority.</p>
+    <a href="#" class="btn-secondary">Read more</a>
+  </div>
+  <div class="agency-illustration">
+    <!-- Placeholder for 3D illustration -->
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+  <div class="testimonials-container">
+    <h2 class="section-title">What <span class="highlight">Customers Say!</span></h2>
+    <p class="section-subtitle">See How Our Professional Repair Services Have Helped Customers Get Their Devices Working Like New Again.</p>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow carousel-arrow-left" onclick="scrollCarousel(-1)">←</button>
+      <div class="testimonials-carousel" id="testimonialsCarousel">
+        <div class="testimonial-card">
+          <div class="testimonial-avatar">👤</div>
+          <h3 class="testimonial-name">James Martinez</h3>
+          <p class="testimonial-title">Customer</p>
+          <p class="testimonial-text">Amazing service! My iPhone screen was completely shattered and they fixed it in just 2 hours. The screen looks brand new and works perfectly. Great prices too!</p>
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-avatar">👤</div>
+          <h3 class="testimonial-name">Emily Rodriguez</h3>
+          <p class="testimonial-title">Customer</p>
+          <p class="testimonial-text">I dropped my Samsung phone in water and thought it was done for. But these guys saved it! Professional service, fair pricing, and my phone works like nothing happened.</p>
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-avatar">👤</div>
+          <h3 class="testimonial-name">David Kim</h3>
+          <p class="testimonial-title">Customer</p>
+          <p class="testimonial-text">My battery was draining way too fast. They replaced it quickly and now my phone lasts all day again. The staff is knowledgeable and friendly. Highly recommend!</p>
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-right" onclick="scrollCarousel(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <h3>Ready to get started?</h3>
+  <a href="#" class="btn-cta">Contact Us</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-container">
+          <div class="logo-phone">
+            <div class="logo-phone-screen">
+              <span class="logo-phone-gear">⚙</span>
+            </div>
+            <div class="logo-phone-button"></div>
+          </div>
+          <div class="logo-text">
+            <span class="logo-main-text">ONIN'S</span>
+            <span class="logo-sub-text">SMARTPHONE REPAIR & SERVICE</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-icon social-fb">f</a>
+        <a href="#" class="social-icon social-ig">📷</a>
+        <a href="#" class="social-icon social-tw">🐦</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Screen Repair</a></li>
+          <li><a href="#">Battery Replacement</a></li>
+          <li><a href="#">Water Damage</a></li>
+          <li><a href="#">Software Issues</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Warranty Info</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Repair Guides</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Repair</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">All rights reserved 2023</div>
+</footer>
+
+<script>
+function scrollCarousel(direction) {
+  const carousel = document.getElementById('testimonialsCarousel');
+  const scrollAmount = 390;
+  carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+}
+</script>
+{% endblock %}

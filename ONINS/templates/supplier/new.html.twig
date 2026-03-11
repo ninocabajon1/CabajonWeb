@@ -1,0 +1,9 @@
+{% extends 'supplier/base.html.twig' %}
+{% block supplier_title %}New Supplier{% endblock %}
+{% block content %}
+<div style="padding: 24px;">
+    <h1>New Supplier</h1>
+    {{ include('supplier/_form.html.twig', {form: form, button_label: 'Create'}) }}
+    <a class="btn btn-link mt-3" href="{{ path('app_supplier_index') }}">Back to list</a>
+</div>
+{% endblock %}
